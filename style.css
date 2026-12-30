@@ -106,4 +106,14 @@ h1.lead{font-size:clamp(30px,3.7vw,46px);line-height:1.22;text-wrap:balance;word
 .top .reach,.top .ctl{z-index:2}.top .reach{top:auto;bottom:10px;right:auto;left:max(calc(5vw - 9px),7px,calc(50vw - 629px));text-align:left}.top .reach span{justify-content:flex-start}.top .ctl{bottom:12px}
 @media(max-width:760px){.top .cover{height:125vw;max-height:88vh;max-height:88svh;min-height:420px}}
 #now>div{grid-template-columns:10.5em minmax(0,1fr)}@media(max-width:480px){#now>div{grid-template-columns:minmax(0,1fr);gap:2px}}
+/* HOME: the film sinks into the dark and the headline rises out of it, as on ABOUT. */
+.hero{background:var(--ink);color:#fff}
+.top .cover{height:84vh;height:84svh;-webkit-mask:linear-gradient(#000 68%,#0000);mask:linear-gradient(#000 68%,#0000);background:none}
+.top::after{background:linear-gradient(#0009,#0000 130px)}
+.top .reach{left:auto;right:calc(max(5vw,16px,50vw - 620px) + 165px);bottom:8px}.top .ctl{bottom:10px}
+.hero .band{position:relative;z-index:3;padding-top:0;margin-top:-56px;pointer-events:none}.hero .band a{pointer-events:auto}
+.hero .band>div{padding-top:74px}
+.hero .go{background:#fff;color:var(--ink)}
+.hero+.next{border-top:1px solid #fff3}
+@media(max-width:760px){.top .cover{height:118vw;max-height:76vh;max-height:76svh}.top .reach{right:auto;left:7px}.hero .band{margin-top:14px}.hero .band>div{padding-top:0}}
 a.lang{box-sizing:border-box}
