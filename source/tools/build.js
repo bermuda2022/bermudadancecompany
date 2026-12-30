@@ -1,7 +1,7 @@
-// Turns index.html (the one-page draft) into the public site in docs/, which GitHub Pages serves.
-// Usage: node source/tools/build.js https://address-of-the-site (a custom domain also writes docs/CNAME)
+// Turns index.html (the one-page draft) into the public site at the top of the repository, which GitHub Pages serves.
+// Usage: node source/tools/build.js https://address-of-the-site (a custom domain also writes CNAME)
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
-const root=path.join(__dirname,'..'),out=path.join(root,'..','docs'),SITE=(process.argv[2]||'').replace(/\/$/,'');
+const root=path.join(__dirname,'..'),out=path.join(root,'..'),SITE=(process.argv[2]||'').replace(/\/$/,'');
 const W={miners:'춤추는 광부들',deepsea:'심해에서 추는 춤',gapjin:'갑진딴스',supper:'최후에, 만찬',fish:'일해용품'};
 const N={ko:'버뮤다댄스컴퍼니',en:'Bermuda Dance Company'};
 const D={home:['버뮤다댄스컴퍼니(Bermuda Dance Company)는 사라지는 것들을 탐구하여 무대 예술로 기록하는 컨템퍼러리 댄스 시어터 컴퍼니입니다.','Bermuda Dance Company is a contemporary dance theater company from Seoul, exploring what is disappearing and archiving it through the performing arts.'],
@@ -15,7 +15,8 @@ const routes=['home','about','works',...Object.keys(W).map(k=>'works-'+k),'peopl
 const dir=r=>r==='home'?'':r.replace('-','/')+'/';
 const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 (async()=>{
-fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
+// Clear only what this script writes; the rest of the repository stays.
+for(const n of['about','contact','en','img','news','people','works','index.html','404.html','style.css','site.js','icon.svg','sitemap.xml','robots.txt','CNAME'])fs.rmSync(path.join(out,n),{recursive:true,force:true});
 const src=fs.readFileSync(path.join(root,'index.html'),'utf8');
 fs.writeFileSync(path.join(out,'style.css'),src.slice(src.indexOf('<style>')+7,src.indexOf('</style>')).trim()+'\na.lang{box-sizing:border-box}\n');
 fs.copyFileSync(path.join(__dirname,'site.js'),path.join(out,'site.js'));
@@ -82,6 +83,6 @@ fs.writeFileSync(path.join(out,'404.html'),`<!DOCTYPE html><html lang="ko"><head
 if(SITE&&!SITE.includes('github.io'))fs.writeFileSync(path.join(out,'CNAME'),new URL(SITE).hostname+'\n');
 if(SITE){const u=['','en/'].flatMap(l=>routes.map(r=>`<url><loc>${SITE}/${l}${dir(r)}</loc></url>`));
  fs.writeFileSync(path.join(out,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${u.join('\n')}\n</urlset>\n`);
- fs.writeFileSync(path.join(out,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`)}
-else fs.writeFileSync(path.join(out,'robots.txt'),'User-agent: *\nAllow: /\n');
+ fs.writeFileSync(path.join(out,'robots.txt'),`User-agent: *\nAllow: /\nDisallow: /source/\nSitemap: ${SITE}/sitemap.xml\n`)}
+else fs.writeFileSync(path.join(out,'robots.txt'),'User-agent: *\nAllow: /\nDisallow: /source/\n');
 })();
