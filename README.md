@@ -7,7 +7,7 @@
 원본을 고친 뒤에는 공개용 파일을 다시 만듭니다(Node.js와 Playwright 필요).
 
 ```bash
-node source/tools/build.js https://bermuda2022.github.io/bermudadancecompany
+node source/tools/build.js https://bermudadancecompany.github.io
 ```
 
-도메인을 연결한 뒤에는 주소를 `https://bermudadancecompany.com`으로 바꿔 실행합니다.
+나중에 도메인을 연결하면 그 주소로 바꿔 실행합니다.
