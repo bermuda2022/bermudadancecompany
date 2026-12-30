@@ -123,6 +123,25 @@ h1.lead{font-size:clamp(30px,3.7vw,46px);line-height:1.22;text-wrap:balance;word
 .hero .go{background:#fff;color:var(--ink)}
 .hero+.next{border-top:1px solid #fff3}
 @media(max-width:760px){.top .cover{height:118vw;max-height:76vh;max-height:76svh}.top .reach{right:auto;left:7px}.hero .band{margin-top:14px}.hero .band>div{padding-top:0}}
+/* ABOUT: one dark page. Every part shares the same thin lines, letter size and columns. */
+body[data-p=about]{background:#1b1a17;color:#fff}[data-p=about] .lang:hover{background:#fff;color:#111}
+#p-about .abt .in{padding-bottom:clamp(48px,6vw,84px)}
+#p-about>.band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:24px clamp(32px,5vw,72px);padding-top:0;padding-bottom:clamp(48px,6vw,84px)}
+#p-about>.band>h2,.mean h2{font-size:24px;line-height:1.5}#p-about>.band>h2{border-top:1px solid #fff5;padding-top:14px}
+#p-about .rows,#p-about #hist{margin:0;border:0;border-bottom:1px solid #fff5}
+#p-about .rows li{border-top:1px solid #fff5;padding:12px 0;align-items:baseline}#p-about .rows b{font-size:28px;line-height:1.3}#p-about .rows p,#p-about #hist li>span{color:#cfccc4}#p-about .rows small{font-size:16px}
+#p-about #hist>div{border-top:1px solid #fff5;padding:12px 0;grid-template-columns:96px minmax(0,1fr)}#p-about #hist h3{font-size:28px;line-height:1.3}#p-about #hist li{border-color:#fff2;padding:9px 0}#p-about #hist li:first-child{padding-top:6px}
+@media(max-width:860px){#p-about>.band{grid-template-columns:minmax(0,1fr);gap:0}#p-about>.band>h2{border:0;padding:0 0 8px}}
+@media(max-width:480px){#p-about #hist>div{grid-template-columns:minmax(0,1fr)}#p-about #hist h3{margin-bottom:4px}}
+/* Creative process: a vanishing triangle gains substance with every step. */
+#p-about>.steps{display:block;padding-top:clamp(16px,2vw,28px);padding-bottom:clamp(64px,8vw,112px)}#p-about>.steps>h2{border:0;padding:0}
+#p-about .proc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px clamp(18px,2.6vw,40px);margin-top:26px;border:0}
+#p-about .proc li{display:block;border:0;padding:0}
+.proc li::before{content:"";display:block;width:100%;aspect-ratio:100/87;margin-bottom:22px;clip-path:polygon(50% 0,100% 100%,0 100%);background:repeating-linear-gradient(to top,var(--red) 0 var(--h),#0000 var(--h) 10%)}
+.proc li:nth-child(1){--h:1.2%}.proc li:nth-child(2){--h:2.8%}.proc li:nth-child(3){--h:4.8%}.proc li:nth-child(4){--h:7.2%}.proc li:nth-child(5){--h:10%}
+#p-about .proc b{font-size:clamp(24px,2.5vw,34px);line-height:1.2}#p-about .proc b:first-child{display:none}#p-about .proc small{display:block;margin:2px 0 0;font-size:17px}#p-about .proc p{font-size:16px;line-height:1.6;margin-top:10px}
+@media(max-width:860px){#p-about .proc{grid-template-columns:minmax(0,1fr);gap:26px}#p-about .proc li{display:grid;grid-template-columns:92px minmax(0,1fr);column-gap:22px;align-items:start}.proc li::before{grid-row:1/3;margin:4px 0 0}#p-about .proc p{grid-column:2;margin-top:4px}#p-about .proc b{font-size:28px}#p-about .proc small{display:inline;margin-left:8px}}
+:root[lang=en] #p-about .proc small{display:none}
 </style></head><body>
 <header><a class="logo" href="#home"><span lang="ko">버뮤다댄스컴퍼니</span><span lang="en">BERMUDA DANCE COMPANY</span></a>
 <nav aria-label="Main"><a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#works">WORKS</a><a href="#people">PEOPLE</a><a href="#news">NEWS</a><a href="#contact">CONTACT</a></nav>
@@ -148,7 +167,7 @@ h1.lead{font-size:clamp(30px,3.7vw,46px);line-height:1.22;text-wrap:balance;word
 <div><b>R</b><p><span lang="ko">현실과 존재를 연결하는 문</span><span lang="en">A door between reality and being</span></p></div>
 <div><b>MUD</b><p><span lang="ko">진흙, 그 안에서 생겨나는 존재</span><span lang="en">Mud, and the beings that emerge from it</span></p></div>
 <div><b><svg viewBox="0 0 100 90" role="img" aria-label="A"><path d="M50 0 100 90H0Z" fill="#ff4019"/></svg></b><p><span lang="ko">삼각형, 사라짐의 상징</span><span lang="en">A triangle, the symbol of disappearance</span></p></div></div></div></div></div>
-<div class="band"><h2>BDC Creative Process</h2><ol class="rows proc">
+<div class="band steps"><h2>BDC Creative Process</h2><ol class="rows proc">
 <li><b>1</b><b>DISCOVER<small lang="ko">발견</small></b><p><span lang="ko">사라져가는 사람, 장소, 문화와 사회적 현상에 주목한다.</span><span lang="en">We turn our attention to disappearing people, places, cultures and social phenomena.</span></p></li>
 <li><b>2</b><b>RESEARCH<small lang="ko">조사</small></b><p><span lang="ko">현장 방문, 인터뷰, 자료 조사와 구술 기록을 진행한다.</span><span lang="en">We carry out site visits, interviews, archival research and oral histories.</span></p></li>
 <li><b>3</b><b>ARCHIVE<small lang="ko">기록</small></b><p><span lang="ko">사라질 수 있는 삶과 기억을 수집하고 기록한다.</span><span lang="en">We collect and archive lives and memories that may disappear.</span></p></li>
