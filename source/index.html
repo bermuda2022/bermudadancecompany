@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>버뮤다댄스컴퍼니</title>
+<meta name="claude:search" content="Website draft for Bermuda Dance Company, a contemporary dance theater company. Visitors browse home, about, works, people, news and contact pages, write an inquiry in a form and switch between Korean and English. Opens on a looping film of stage performances; white, black and concrete grey with one red triangle, bold gothic type and stage photographs. Also: dance company homepage, 무용단 홈페이지.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans+Narrow:wght@400;700&family=Source+Sans+3:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#111;--bg:#fff;--red:#ff4019;--stone:#cfcecb;--soft:#5c5b59}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 17px/1.7 "Source Sans 3","Source Sans Pro","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+main{flex:1}
+:root[lang=ko] body [lang=en],:root[lang=en] body [lang=ko]{display:none}
+h1,h2,h3{line-height:1.2;margin:0;font-weight:700;letter-spacing:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.2vw,52px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:22px}
+p{margin:0;max-width:36em}p+p{margin-top:1em}
+a{color:inherit}svg{display:block;width:100%}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}.red :focus-visible{outline-color:var(--ink)}
+.band{padding:clamp(44px,6.5vw,96px) max(5vw,16px,calc(50vw - 620px))}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;padding:10px max(5vw,16px,calc(50vw - 620px))}
+.logo{font-weight:700;font-size:19px;letter-spacing:0;text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center}
+nav{display:flex;flex-wrap:wrap;gap:0 22px}
+nav a,.lang{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-size:15px;font-weight:600}
+nav a:hover,nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+.lang{font-family:inherit;color:inherit;background:none;border:1.5px solid;padding:0 14px;cursor:pointer}.lang:hover{background:var(--ink);color:#fff}
+main>section[hidden]{display:none}
+.cover{display:block;width:100%;height:clamp(300px,min(56vw,78vh),900px);object-fit:cover;object-position:50% 85%;background:#000}@media(max-width:600px){.cover{height:auto;aspect-ratio:16/9}}
+.ctl{position:absolute;bottom:10px;right:max(5vw,calc(50vw - 620px));display:flex;gap:18px}.ctl button{background:none;border:0;color:#fff;font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 2px;cursor:pointer;text-shadow:0 0 6px #000,0 0 2px #000}.ctl button:hover{color:var(--red)}.ctl button:focus-visible{outline:2px solid #fff}
+.poster svg{height:max(280px,35vw)}
+.hero .band,.two{display:grid;grid-template-columns:1fr 1.15fr;gap:24px 64px;align-items:start}
+.hero .band{padding-top:36px}
+.note{font-size:14px;color:var(--soft)}
+.go{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;margin-top:22px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none}
+.go:hover{text-decoration:underline;text-underline-offset:5px}
+.stone{background:var(--stone)}.red{background:var(--red)}.band.top0{padding-top:0}
+.name{display:grid;grid-template-columns:2.1fr 1.2fr 3.4fr 1.2fr;gap:clamp(12px,2.4vw,32px);margin-top:36px}
+.name b{display:block;font-weight:700;font-size:clamp(54px,10.4vw,134px);line-height:1;letter-spacing:0;height:1.05em;white-space:nowrap}
+.name b svg{height:.74em;width:auto;position:relative;top:.12em}
+.name p{border-top:2px solid;padding-top:12px;margin-top:10px;font-weight:600;line-height:1.5}
+.rows{list-style:none;margin:36px 0 0;padding:0;border-bottom:2px solid}
+.rows li{display:grid;gap:4px 32px;align-items:baseline;border-top:2px solid;padding:22px 0}
+.proc li{grid-template-columns:1.6em minmax(0,1fr) minmax(0,1.3fr)}
+.rows b{font-weight:700;font-size:clamp(26px,3.8vw,44px);line-height:1.15;letter-spacing:0}
+.rows small{font-size:18px;font-weight:600;letter-spacing:0;margin-left:10px;white-space:nowrap}
+.ppl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 24px;margin-top:32px}
+.ppl button{font:inherit;color:inherit;text-align:left;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px;margin-top:32px}
+.vids a{text-decoration:none}.vids a:hover h3{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.vids i{position:relative;display:block}.vids img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 30%}.vids i>svg{position:absolute;left:calc(50% - 32px);top:calc(50% - 32px);width:64px;height:64px}
+.vids h3{margin:16px 0 4px}.vids p{color:var(--soft);font-size:16px}
+.soon{aspect-ratio:4/5;background:var(--ink);color:#fff;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;font-weight:700;font-size:clamp(18px,2.2vw,26px);line-height:1.3;letter-spacing:0;padding:12px}.soon svg{width:clamp(44px,6vw,76px)}
+.pic{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--stone)}
+.ppl button:hover .pic,.ppl button:focus-visible .pic{background:var(--red)}
+.ppl b,dialog h2{font-weight:700;font-size:28px;line-height:1.2;letter-spacing:0;margin:16px 0 4px}.ppl button>span{font-size:16px;line-height:1.5}
+dialog{border:0;padding:0;color:inherit;background:#fff;width:min(920px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:hidden}dialog::backdrop{background:#111c}
+#pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);max-height:calc(100dvh - 32px);overflow:auto}#pd .pic{height:100%;min-height:460px;aspect-ratio:auto}#pd h3{margin:28px 0 10px;font-size:19px}#pd ul{list-style:none;margin:0;padding:0;border-bottom:1px solid #1113}#pd li{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:2px 16px;padding:9px 0;border-top:1px solid #1113;font-size:15px;line-height:1.5}#pd li>span+span,#pd small{color:var(--soft)}#pd small{font-size:14px;margin-right:4px}#pd strong{font-weight:600}#pd>div{padding:64px 36px 36px}#pd h2{font-size:38px;margin:0 0 6px}#pd dl{margin-top:28px}
+#pd dl div{grid-template-columns:4.5em 1fr}#pd dd{color:inherit}
+#px{position:absolute;top:12px;right:12px;min-width:44px;min-height:44px;font:600 15px/1 inherit;font-family:inherit;background:var(--ink);color:#fff;border:0;padding:0 16px;cursor:pointer}
+dl{margin:0;border-bottom:1px solid #1113}dl div{display:grid;grid-template-columns:7em 1fr;padding:13px 0;border-top:1px solid #1113}dt{font-weight:600}dd{margin:0;color:var(--soft)}
+.ask{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px}.ask div{border-top:2px solid;padding-top:16px}.ask p{margin-top:8px;font-size:16px}
+@media(max-width:760px){.hero .band,.two{grid-template-columns:minmax(0,1fr)}nav{order:3;width:100%;justify-content:space-between;gap:0 8px}nav a{font-size:14px}
+.ask,.vids{grid-template-columns:minmax(0,1fr)}.name{grid-template-columns:minmax(0,1fr);gap:18px}.name div{display:grid;grid-template-columns:minmax(0,164px) minmax(0,1fr);gap:16px;align-items:center;border-top:2px solid;padding-top:14px}.name p{border:0;margin:0;padding:0}.name b{font-size:58px}
+.proc li{grid-template-columns:1.4em minmax(0,1fr);column-gap:8px}.proc p{grid-column:2}.ppl{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 14px}.ppl b{font-size:22px}#pd{grid-template-columns:minmax(0,1fr)}#pd .pic{aspect-ratio:1;height:auto;min-height:0}#pd li{grid-template-columns:minmax(0,1fr)}#pd>div{padding:24px 20px 28px}#pd h2{font-size:30px}}
+@media(max-width:480px){header{column-gap:10px}.logo{font-size:17px}.lang{padding:0 10px;font-size:14px}nav{gap:0 5px}nav a{font-size:13px;letter-spacing:0}}
+.poster img{display:block;width:100%;height:min(75vw,84vh);object-fit:contain;background:var(--ink)}
+.rep a{position:relative;display:grid;place-items:center;height:clamp(250px,36vw,620px);overflow:hidden;color:#fff;text-align:center;text-decoration:none;background:#000}.rep img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.58);transition:filter .4s,transform .8s}.rep a:hover img,.rep a:focus-visible img{filter:brightness(.8);transform:scale(1.03)}.rep a:focus-visible{outline:4px solid var(--red);outline-offset:-4px}
+.rep div{position:relative;padding:0 20px;text-shadow:0 0 18px #000a}.rep h3{font-size:clamp(32px,4.6vw,64px);line-height:1.15}.rep p{font-size:clamp(15px,1.4vw,19px);font-weight:700;margin:10px auto 0;max-width:34em;word-break:keep-all;text-wrap:balance}@media(prefers-reduced-motion:reduce){.rep img{transition:none}.rep a:hover img{transform:none}}
+.big{font-size:clamp(34px,5vw,54px)}
+.more{margin-top:26px}.ask1{display:inline-flex;align-items:center;min-height:44px;font-size:24px;font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}.ask1:hover{text-decoration-thickness:6px}
+.top{position:relative}.reach{position:absolute;top:14px;right:max(calc(5vw - 9px),8px,calc(50vw - 629px));text-align:right}.reach span{display:flex;gap:8px;justify-content:flex-end}
+.reach a{width:48px;height:48px;display:grid;place-items:center}.reach{color:#fff}.reach a:hover{color:var(--red)}@media(max-width:480px){.reach{right:8px}.reach span{gap:0}.reach a{width:41px}.reach .ico{width:26px}}.reach .say{margin:0 9px;font-size:18px}
+.ico{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.say{font-weight:600}
+
+.con{--c:#dc3009;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:48px 64px;align-items:start}
+body[data-p=contact]{background:#000;color:#f4f2ec}[data-p=contact] .lang:hover{background:#fff;color:#000}
+.con h1{color:var(--c);margin-bottom:34px}#lines h2{font-size:28px;margin:28px 0 8px}#lines h2 [lang=en]{text-transform:none!important}#lines a{display:inline-flex;align-items:center;min-height:44px;color:#ff4a24;font-size:20px;text-underline-offset:4px}#lines a:hover{color:#fff}
+form{display:grid;gap:6px;color:#fff}form>*{background:var(--c)}form .bdc{font:700 38px/1.1 "PT Sans Narrow","Noto Sans KR",sans-serif;padding:26px 32px 40px;max-width:none}form>div{padding:26px 32px 40px}
+label{display:block;font-size:18px;margin:16px 0 6px}.in{position:relative}.in i{position:absolute;right:16px;top:8px;color:var(--c);font:700 26px/1.4 sans-serif;pointer-events:none}
+input,textarea{display:block;width:100%;border:0;border-radius:0;background:#fff;color:#111;font:inherit;padding:10px 40px 10px 14px;min-height:48px}textarea{padding-right:14px;resize:vertical}
+form>button{border:0;color:#fff;font-family:inherit;font-size:20px;font-weight:600;min-height:68px;cursor:pointer}form>button:hover{background:#fff;color:#111}form :focus-visible{outline-color:#fff}
+#done{margin:0;padding:18px 32px;font-size:16px}#done button{font:inherit;font-weight:600;color:#fff;background:none;border:0;text-decoration:underline;min-height:44px;padding:0;cursor:pointer}
+@media(max-width:760px){.con{grid-template-columns:minmax(0,1fr)}}
+.next{background:var(--ink);color:#fff}.nh{display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:space-between;align-items:baseline}.nh p{font-size:18px}
+.ng{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px 64px;align-items:center;margin-top:36px}#yr text{font:700 300px "PT Sans Narrow","Arial Narrow",sans-serif;fill:var(--red)}
+.next ul{list-style:none;margin:0;padding:0;border-bottom:1px solid #fff6}.next li{display:grid;grid-template-columns:minmax(0,1fr) 3em auto;gap:16px;align-items:baseline;border-top:1px solid #fff6;padding:15px 0}.next b{font:700 clamp(26px,3vw,36px)/1.2 "PT Sans Narrow","Arial Narrow",sans-serif}.next em{font-style:normal;color:#c9c8c4}
+@media(max-width:760px){.ng{grid-template-columns:minmax(0,1fr)}}
+#hist{margin-top:32px;border-bottom:2px solid}#hist>div{display:grid;grid-template-columns:min(300px,26%) minmax(0,1fr);gap:0 clamp(20px,4vw,56px);border-top:2px solid;padding:20px 0}
+#hist h3{font-size:clamp(36px,5vw,56px);line-height:1}#hist ul{list-style:none;margin:0;padding:0}#hist li{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2px 28px;padding:11px 0;border-top:1px solid #1113;line-height:1.5}#hist li:first-child{border:0;padding-top:4px}#hist li>span{color:var(--soft);font-size:16px}#hist b{font-weight:700}
+@media(max-width:760px){#hist li{grid-template-columns:minmax(0,1fr)}#hist li p{order:-1}#hist li>span{font-size:15px}}@media(max-width:480px){#hist>div{grid-template-columns:minmax(0,1fr)}#hist h3{margin-bottom:12px}}
+/* Headings: PT Sans Narrow bold; Korean glyphs fall back to Noto Sans KR, set tight to match. */
+h1,h2,h3,.logo,nav a,.lang,.go,.ask1,.name b,.rows b,.ppl b,.soon{font-family:"PT Sans Narrow","Arial Narrow","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:700}
+:is(h1,h2,h3,.logo,.go,.ppl b,.soon,.rows small) [lang=ko],.rows small[lang=ko]{letter-spacing:-.04em;word-spacing:.06em}
+:is(h1:not(#wt),h2,.logo,.go,.ask1,.ppl b) [lang=en]{text-transform:uppercase}
+h1{font-size:clamp(36px,5.4vw,56px);line-height:1.15}
+nav a{font-size:18px}.logo{font-size:22px}.lang,.go{font-size:17px}
+@media(max-width:760px){nav a{font-size:17px}}@media(max-width:480px){nav a{font-size:16px;letter-spacing:0}.logo{font-size:20px}.lang{font-size:15px}}
+dialog img.pic{height:auto!important;aspect-ratio:4/5;align-self:start;object-fit:cover}
+@media(max-width:480px){.vids i>svg{width:48px;height:48px;left:calc(50% - 24px);top:calc(42% - 24px)}}
+h1.lead{font-size:clamp(30px,3.7vw,46px);line-height:1.22;text-wrap:balance;word-break:keep-all}
+.addr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding:20px max(5vw,16px,calc(50vw - 620px));font-style:normal;font-size:16px;background:#fff}.maps{display:flex;gap:24px}.addr a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}@media(min-width:761px){.addr .maps{margin-left:auto}}@media(max-width:480px){.addr{flex-direction:column;align-items:flex-start}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* ABOUT: one photograph behind the introduction and the meaning of the name. */
+:is([data-p=home],[data-p=about]) header{position:absolute;inset:0 0 auto;z-index:5;color:#fff}
+.abt{color:#fff;background:#1b1a17;overflow:hidden}
+.hz img{display:block;width:100%;height:min(60vw,88vh);height:min(60vw,88svh);min-height:460px;object-fit:cover;object-position:50% 100%;-webkit-mask:linear-gradient(#000 80%,#0000);mask:linear-gradient(#000 80%,#0000)}.hz{position:relative}.hz::after{content:"";position:absolute;inset:0 0 auto;height:130px;background:linear-gradient(#0008,#0000)}
+.abt .in{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px clamp(40px,7vw,100px);align-items:start;padding-top:0;margin-top:-12px}
+.tx p:first-child{font-size:clamp(20px,1.8vw,24px);font-weight:700;line-height:1.5}
+.mean h2{font-size:20px;line-height:1.8}.mean .name{display:block;margin:8px 0 0;border-bottom:1px solid #fff5}.mean .name div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;border-top:1px solid #fff5;padding:9px 0}
+.mean .name b{font-size:28px;line-height:1.2;height:auto}.mean .name b svg{height:22px;top:0}.mean .name p{border:0;margin:0;padding:0;font-size:16px;font-weight:400}
+@media(max-width:760px){.abt .in{grid-template-columns:minmax(0,1fr)}.hz img{height:108vw;min-height:0;object-position:58% 100%}}
+/* HOME: the film fills the first screen, under the menu. */
+.top .cover{height:100vh;height:100svh;min-height:480px;max-height:1200px;aspect-ratio:auto;object-position:50% 60%}
+.top::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0009,#0000 130px,#0000 calc(100% - 130px),#0008)}
+.top .reach,.top .ctl{z-index:2}.top .reach{top:auto;bottom:10px;right:auto;left:max(calc(5vw - 9px),7px,calc(50vw - 629px));text-align:left}.top .reach span{justify-content:flex-start}.top .ctl{bottom:12px}
+@media(max-width:760px){.top .cover{height:125vw;max-height:88vh;max-height:88svh;min-height:420px}}
+#now>div{grid-template-columns:10.5em minmax(0,1fr)}@media(max-width:480px){#now>div{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style></head><body>
+<header><a class="logo" href="#home"><span lang="ko">버뮤다댄스컴퍼니</span><span lang="en">BERMUDA DANCE COMPANY</span></a>
+<nav aria-label="Main"><a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#works">WORKS</a><a href="#people">PEOPLE</a><a href="#news">NEWS</a><a href="#contact">CONTACT</a></nav>
+<button class="lang" id="lang" type="button"><span lang="ko">English</span><span lang="en">한국어</span></button></header>
+<main>
+<section id="p-home"><div class="hero"><div class="top"><video class="cover" id="film" src="img/home.mp4" poster="img/home.jpg" width="1280" height="720" autoplay muted loop playsinline preload="auto" aria-label="버뮤다댄스컴퍼니 공연 영상 / Bermuda Dance Company performance film"></video><div class="ctl"><button type="button" id="fplay"></button><button type="button" id="fsound"></button></div><div class="reach"><span data-icons></span><p class="say" role="status"></p></div></div><div class="band">
+<h1 class="lead"><span lang="ko">사라지는 것들을 탐구하여 무대 예술로 기록하는 단체</span><span lang="en">A company exploring what is disappearing and archiving it through the performing arts</span></h1>
+<div><p><span lang="ko">버뮤다댄스컴퍼니는 2022년 창단한 컨템퍼러리 댄스 시어터 컴퍼니입니다.</span><span lang="en">Bermuda Dance Company is a contemporary dance theater company founded in 2022.</span></p>
+<a class="go" href="#about"><span lang="ko">단체 소개 보기</span><span lang="en">About the company</span></a>
+</div></div></div>
+<div class="band next"><div class="nh"><h2><span lang="ko">다가오는 공연</span><span lang="en">Upcoming shows</span></h2><p><span lang="ko">2027년 업데이트 예정</span><span lang="en">To be updated in 2027</span></p></div>
+<div class="ng"><div id="yr"></div><ul><li><b>SPRING</b><span><span lang="ko">봄</span><span lang="en">2027</span></span><em><span lang="ko">업데이트 예정</span><span lang="en">To be updated</span></em></li><li><b>SUMMER</b><span><span lang="ko">여름</span><span lang="en">2027</span></span><em><span lang="ko">업데이트 예정</span><span lang="en">To be updated</span></em></li><li><b>AUTUMN</b><span><span lang="ko">가을</span><span lang="en">2027</span></span><em><span lang="ko">업데이트 예정</span><span lang="en">To be updated</span></em></li><li><b>WINTER</b><span><span lang="ko">겨울</span><span lang="en">2027</span></span><em><span lang="ko">업데이트 예정</span><span lang="en">To be updated</span></em></li></ul></div></div>
+<div class="band" style="padding-bottom:clamp(24px,3vw,40px)"><h2><span lang="ko">레퍼토리</span><span lang="en">Repertoire</span></h2></div><div class="rep"></div>
+<div class="band red two"><h2 class="big"><span lang="ko">다음 무대를 제안하세요.</span><span lang="en">Propose the next stage.</span></h2><div><p><span lang="ko">공연 초청, 국제교류, 협업</span><span lang="en">Invitations, international exchange, collaboration</span></p><div class="more"><a class="ask1" href="#contact"><span lang="ko">문의하기</span><span lang="en">Contact</span></a></div></div></div>
+<address class="addr"><strong><span lang="ko">버뮤다댄스컴퍼니</span><span lang="en">Bermuda Dance Company</span></strong><span><span lang="ko">서울특별시 중구 남산동2가 45-25 B1</span><span lang="en">B1, 45-25 Namsan-dong 2-ga, Jung-gu, Seoul, Republic of Korea</span></span><span class="maps"><a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%A4%91%EA%B5%AC%20%EB%82%A8%EC%82%B0%EB%8F%992%EA%B0%80%2045-25" target="_blank" rel="noopener"><span lang="ko">네이버 지도</span><span lang="en">Naver Map</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%A4%91%EA%B5%AC%20%EB%82%A8%EC%82%B0%EB%8F%992%EA%B0%80%2045-25" target="_blank" rel="noopener"><span lang="ko">구글 지도</span><span lang="en">Google Maps</span></a></span></address></section>
+
+<section id="p-about" hidden><div class="abt"><h1 class="vh"><span lang="ko">단체 소개</span><span lang="en">About the company</span></h1><div class="hz"><img src="img/about-full.jpg" alt="방진 마스크를 쓴 무용수들이 안개 낀 무대에서 줄을 끌며 걷고, 뒤에서 한 사람이 빛을 비추는 장면 / Masked dancers hauling straps across a hazy stage while a figure behind them shines a light"></div>
+<div class="band in"><div class="tx"><div lang="ko"><p>버뮤다댄스컴퍼니(Bermuda Dance Company)는 2022년 창단한 컨템퍼러리 댄스 시어터 컴퍼니입니다.</p><p>단체의 이름은 무언가가 흔적 없이 사라지는 곳으로 알려진 버뮤다 삼각지대에서 비롯되었습니다.</p><p>우리가 살아가는 지금도 수많은 존재와 이야기, 장소와 문화가 사라지고 있습니다. 버뮤다댄스컴퍼니는 그렇게 사라져가는 것들에 주목하고, 춤과 몸의 언어로 그들의 이야기를 기록합니다.</p></div>
+<div lang="en"><p>Bermuda Dance Company is a contemporary dance theater company founded in 2022.</p><p>Its name comes from the Bermuda Triangle, known as a place where things vanish without a trace.</p><p>Even now, countless beings, stories, places and cultures are disappearing. Bermuda Dance Company turns its attention to them and archives their stories in the language of dance and the body.</p></div></div>
+
+<div class="mean"><h2><span lang="ko">BERMUDA에 담긴 뜻</span><span lang="en">What BERMUDA holds</span></h2><div class="name">
+<div><b>BE</b><p><span lang="ko">존재와 실재</span><span lang="en">Being and reality</span></p></div>
+<div><b>R</b><p><span lang="ko">현실과 존재를 연결하는 문</span><span lang="en">A door between reality and being</span></p></div>
+<div><b>MUD</b><p><span lang="ko">진흙, 그 안에서 생겨나는 존재</span><span lang="en">Mud, and the beings that emerge from it</span></p></div>
+<div><b><svg viewBox="0 0 100 90" role="img" aria-label="A"><path d="M50 0 100 90H0Z" fill="#ff4019"/></svg></b><p><span lang="ko">삼각형, 사라짐의 상징</span><span lang="en">A triangle, the symbol of disappearance</span></p></div></div></div></div></div>
+<div class="band"><h2>BDC Creative Process</h2><ol class="rows proc">
+<li><b>1</b><b>DISCOVER<small lang="ko">발견</small></b><p><span lang="ko">사라져가는 사람, 장소, 문화와 사회적 현상에 주목한다.</span><span lang="en">We turn our attention to disappearing people, places, cultures and social phenomena.</span></p></li>
+<li><b>2</b><b>RESEARCH<small lang="ko">조사</small></b><p><span lang="ko">현장 방문, 인터뷰, 자료 조사와 구술 기록을 진행한다.</span><span lang="en">We carry out site visits, interviews, archival research and oral histories.</span></p></li>
+<li><b>3</b><b>ARCHIVE<small lang="ko">기록</small></b><p><span lang="ko">사라질 수 있는 삶과 기억을 수집하고 기록한다.</span><span lang="en">We collect and archive lives and memories that may disappear.</span></p></li>
+<li><b>4</b><b>CREATE<small lang="ko">창작</small></b><p><span lang="ko">수집된 이야기들을 움직임, 음악, 연극적 구조로 재구성한다.</span><span lang="en">We rebuild the collected stories through movement, music and theatrical structure.</span></p></li>
+<li><b>5</b><b>SHARE<small lang="ko">공유</small></b><p><span lang="ko">무대와 다양한 공간에서 관객과 이야기를 나눈다.</span><span lang="en">We share these stories with audiences on stage and in many kinds of spaces.</span></p></li></ol></div>
+<div class="band"><h2><span lang="ko">주요 공연 이력</span><span lang="en">Selected performance history</span></h2><div id="hist"></div></div></section>
+
+<section id="p-works" hidden><div class="band" style="padding-bottom:clamp(24px,3vw,40px)"><h1><span lang="ko">작품</span><span lang="en">Works</span></h1></div><div class="rep"></div></section>
+<section id="p-work" hidden><div class="poster" id="wart"></div><div class="band two"><div><p id="wg" style="font-weight:600"></p><h1 id="wt"></h1></div><div><p id="wd" style="font-size:19px"></p>
+<a class="go" href="#works"><span lang="ko">모든 작품 보기</span><span lang="en">All works</span></a></div></div></section>
+
+<section id="p-people" hidden><div class="band"><h1><span lang="ko">사람들</span><span lang="en">People</span></h1><h2 style="margin-top:44px"><span lang="ko">프로덕션</span><span lang="en">Production</span></h2><p class="note" style="margin-top:12px"><span lang="ko">사진을 누르면 주요 작품을 볼 수 있습니다.</span><span lang="en">Select a photo to read more.</span></p><div class="ppl" id="ppl"></div>
+<h2 style="margin-top:clamp(64px,8vw,110px)"><span lang="ko">시즌무용수</span><span lang="en">Season dancers</span></h2><div class="ppl" id="season"></div></div></section>
+<section id="p-news" hidden><div class="band"><h1><span lang="ko">소식</span><span lang="en">News</span></h1></div>
+<div class="band top0 two" style="margin-top:max(-30px,-2.5vw)"><h2><span lang="ko">2026 공연과 활동</span><span lang="en">2026 shows and activities</span></h2><dl id="now"></dl></div>
+<div class="band top0"><h2><span lang="ko">보도 영상</span><span lang="en">In the news</span></h2><div class="vids" data-vids></div></div></section>
+<section id="p-contact" hidden><div class="band con"><div><h1>CONTACT</h1><div id="lines"></div></div>
+<form id="form"><h2 class="bdc"><span lang="ko">문의하기</span><span lang="en">Inquiry</span></h2><div><label for="fn"><span lang="ko">이름</span><span lang="en">Name</span></label><div class="in"><input id="fn" name="fn" type="text" autocomplete="name" required><i aria-hidden="true">*</i></div>
+<label for="fp"><span lang="ko">전화번호</span><span lang="en">Phone</span></label><div class="in"><input id="fp" name="fp" type="tel" autocomplete="tel" required><i aria-hidden="true">*</i></div>
+<label for="fe"><span lang="ko">이메일</span><span lang="en">Email</span></label><div class="in"><input id="fe" name="fe" type="email" autocomplete="email" required><i aria-hidden="true">*</i></div>
+<label for="fd"><span lang="ko">내용</span><span lang="en">Details</span></label><textarea id="fd" name="fd" rows="5"></textarea></div><button type="submit"><span lang="ko">보내기</span><span lang="en">Send</span></button>
+<p id="done" role="status" hidden><span lang="ko">메일 앱이 열리면 보내기를 눌러 주세요. 열리지 않으면 내용을 복사해 bermuda2022@naver.com으로 보내 주세요.</span><span lang="en">Press send in your mail app. If it does not open, copy the message and email it to bermuda2022@naver.com.</span> <button type="button" id="copy"><span lang="ko">내용 복사</span><span lang="en">Copy message</span></button></p></form></div></section>
+</main>
+<dialog id="pop" aria-labelledby="pn"><div id="pd"></div><button id="px" type="button"><span lang="ko">닫기</span><span lang="en">Close</span></button></dialog>
+<script>{
+const M='#111',R='#ff4019';
+// A limb is two circles joined by a tapering quad; a dancer is a list of limbs.
+const limb=(a,r,b,s)=>{const t=Math.atan2(b[1]-a[1],b[0]-a[0])+Math.PI/2,c=Math.cos(t),n=Math.sin(t),f=v=>v.toFixed(1);
+ const o=(p,q)=>`M${f(p[0]-q)} ${f(p[1])}a${q} ${q} 0 1 0 ${2*q} 0a${q} ${q} 0 1 0 ${-2*q} 0Z`;
+ return `<path d="M${f(a[0]+c*r)} ${f(a[1]+n*r)}L${f(b[0]+c*s)} ${f(b[1]+n*s)} ${f(b[0]-c*s)} ${f(b[1]-n*s)} ${f(a[0]-c*r)} ${f(a[1]-n*r)}Z"/><path d="${o(a,r)}"/><path d="${o(b,s)}"/>`};
+const fig=p=>{const [h,n,c,w,q]=p.b;let s=limb(h,12,[h[0]+(n[0]-h[0])*.25,h[1]+(n[1]-h[1])*.25],10)+limb(h,6,n,6)+limb(n,8,c,17)+limb(c,17,w,11)+limb(w,11,q,15);
+ for(const a of p.a)s+=limb(c.map((v,i)=>v+(n[i]-v)*.55),8,a[0],5.5)+limb(a[0],5.5,a[1],3.5);
+ for(const l of p.l||[])s+=limb(q,13,l[0],8.5)+limb(l[0],8.5,l[1],5)+limb(l[1],5,l[2],3);return s};
+const P={
+ reach:{b:[[122,36],[113,60],[105,90],[98,120],[92,148]],a:[[[66,52],[42,4]],[[152,80],[196,58]]],l:[[[72,218],[84,290],[106,298]],[[148,182],[196,206],[216,222]]]},
+ arch:{b:[[52,62],[70,78],[88,98],[104,124],[106,152]],a:[[[44,102],[2,92]],[[72,40],[36,4]]],l:[[[78,216],[92,290],[70,298]],[[146,206],[140,290],[164,298]]]},
+ swing:{b:[[128,58],[114,78],[100,104],[88,132],[80,158]],a:[[[128,42],[92,12]],[[146,62],[104,8]]],l:[[[38,216],[24,290],[48,298]],[[126,206],[124,290],[150,298]]]},
+ swim:{b:[[100,46],[100,70],[100,98],[98,128],[98,154]],a:[[[78,34],[90,-22]],[[124,36],[108,-24]]],l:[[[82,222],[70,290],[58,322]],[[118,218],[128,286],[142,316]]]}};
+const at=(k,x,y,s,f,o='')=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${f}" ${o}>${fig(P[k])}</g>`;
+let uid=0;
+const wrap=(b,l)=>`<svg viewBox="-400 0 2000 700" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${l}">${b.replace(/<path (?=[^>]*d="M0 )/g,'<path transform="matrix(1.6667 0 0 1 -400 0)" ')}</svg>`;
+// Exposed concrete: formwork panels with tie holes.
+const wall=(c='#cfcecb',d='#b4b3af')=>{let o=`<rect x="-400" width="2000" height="700" fill="${c}"/>`;
+ for(let x=-400;x<1600;x+=400)for(let y=-60;y<700;y+=350){o+=`<path d="M${x} ${y}h400v350h-400z" fill="${(x/400+(y+60)/350)%2?'#000':'#fff'}" fill-opacity=".045" stroke="${d}" stroke-width="2.5"/>`;for(const [a,b] of [[60,60],[340,60],[60,290],[340,290]])o+=`<circle cx="${x+a}" cy="${y+b}" r="7" fill="${d}"/><path d="M${x+a-7} ${y+b}a7 7 0 0 1 14 0z" fill="#8d8c88"/>`}return o};
+const cast=(k,x,y,s,o='')=>`<g transform="translate(${x} ${y}) scale(${s} ${-s*.12}) translate(0 -298)" fill="#111" opacity=".28" ${o}>${fig(P[k])}</g>`;
+const hero=()=>{const u='h'+uid++;let s='<defs>';
+ [15,12,9,6,3].forEach((h,i)=>{let r='';for(let y=-20;y<320;y+=14)r+=`<rect x="-20" y="${y}" width="260" height="${h}"/>`;s+=`<clipPath id="${u}c${i}">${r}</clipPath>`});
+ s+=`</defs>${wall()}<path fill="${R}" d="M600 36 980 640H220Z"/><path fill="#d92c08" d="M600 36 980 640H740Z"/><path fill="#a3a29e" d="M0 640H1200V700H0Z"/>`;
+ ['reach','arch','reach','arch','reach'].forEach((k,i)=>{const x=[-20,215,425,680,890][i],c=`clip-path="url(#${u}c${i})"`;s+=cast(k,x,641,1.42,c)+at(k,x,641-298*1.42,1.42,M,c)});
+ return wrap(s,'Dancers fading away in front of a red triangle on a concrete wall')};
+const miners=()=>wrap(`<path fill="#111" d="M0 0H1200V700H0Z"/><path fill="#3a3a39" d="M120 700C100 380 230 90 610 84S1100 380 1090 700Z"/><path fill="#8b8a87" d="M230 700C210 450 340 190 610 180S1010 480 980 700Z"/><path fill="#fff" d="M578 262 1010 170 1050 500Z"/><path fill="${M}" d="M0 640H1200V700H0Z"/>
+<g transform="translate(372 178) scale(1.55)"><path d="M100 20 70-24" stroke="${M}" stroke-width="7" stroke-linecap="round"/><path fill="${M}" d="M22 14Q56-36 112-40Q66-22 34 18Z"/><g fill="${M}">${fig(P.swing)}</g><path fill="${R}" d="M111 54Q116 36 134 40T145 60Z"/><circle cx="138" cy="51" r="6" fill="#fff"/></g>${at('arch',760,306,1.12,M)}`,'A dancing miner with a lamp');
+const deepsea=()=>wrap(`<path fill="#efeeeb" d="M0 0H1200V170H0Z"/><path fill="#c3c6c6" d="M0 120Q150 92 300 120T600 120T900 120T1200 120V700H0Z"/><path fill="#989d9d" d="M0 330Q200 280 420 330T840 320T1200 340V700H0Z"/><path fill="#6c7272" d="M0 520Q260 450 520 520T1200 500V700H0Z"/><path fill="#fff" opacity=".3" d="M560 112 700 112 900 700H420Z"/><path d="M640 118Q720 220 660 330" fill="none" stroke="${M}" stroke-width="3"/><circle cx="640" cy="104" r="46" fill="${R}"/><path fill="#d92c08" d="M640 150A46 46 0 0 0 686 104Q680 136 640 150Z"/>
+<g transform="translate(590 420) rotate(-152) scale(1.15) translate(-100 -150)" fill="${M}">${fig(P.swim)}</g><g transform="translate(180 330) rotate(118 100 150) scale(.8)" fill="#5a6060">${fig(P.swim)}</g><path fill="${M}" d="M0 650Q160 570 330 650T700 660T1200 610V700H0Z"/>`,'Haenyeo diving beneath a float');
+const supper=()=>{let s=wall();
+ [[80,'arch'],[290,'reach'],[510,'arch'],[690,'reach'],[930,'arch']].forEach(([x,k],i)=>s+=at(k,x,i%2?215:250,1.25,i%2?'#4d4d4b':M));
+ return wrap(s+`<path fill="#fff" d="M60 440H1140L1180 540H20Z"/><path fill="#e6e5e2" d="M20 540H1180V700H20Z"/><path fill="#c0bfbb" d="M180 540 230 700H140ZM520 540 560 700H470ZM900 540 960 700H860Z"/><g fill="${M}"><circle cx="300" cy="482" r="13"/><circle cx="334" cy="492" r="12"/><circle cx="318" cy="466" r="11"/><circle cx="362" cy="476" r="12"/><circle cx="276" cy="500" r="11"/></g><path fill="${R}" d="M562 436H638Q634 470 600 510Q566 470 562 436Z"/><ellipse cx="600" cy="436" rx="38" ry="11" fill="#d92c08"/><g stroke="${M}" stroke-width="5" stroke-linecap="round"><path d="M880 482 850 420M880 482 866 412M880 482 884 408M880 482 902 414M880 482 916 424"/></g><ellipse cx="880" cy="488" rx="22" ry="9" fill="${M}"/>`,'Figures at a long table with gonggi stones, a spinning top and a jegi')};
+const gapjin=()=>wrap(`<rect x="-400" width="2000" height="700" fill="${R}"/><path fill="#d92c08" d="M0 610H1200V700H0Z"/>`+[['reach',190],['arch',480],['reach',720]].map(([k,x])=>cast(k,x,641,1.7)+at(k,x,641-298*1.7,1.7,M)).join(''),'Three dancers on red');
+// Dancers with fish tails among plastic bottles and rings.
+const fish=()=>{const f=(x,y,a,z,c)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${z}) translate(-100 -160)" fill="${c}">${fig(P.swim)}<path d="M66 262Q100 300 134 262L142 318Q178 340 190 392Q140 380 100 344Q60 380 10 392Q22 340 58 318Z"/><path d="M112 98Q150 120 146 168Q124 160 110 150Z"/></g>`,
+ b=(x,y,a,z,c)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${z})"><path fill="${c}" d="M-13-78H13V-58Q34-44 34-22V70Q34 82 22 82H-22Q-34 82-34 70V-22Q-34-44-13-58Z"/><path fill="#fff" opacity=".55" d="M-24-18H-12V68H-24Z"/><path fill="${M}" d="M-16-94H16V-78H-16Z"/><path fill="${M}" opacity=".25" d="M-34 4H34V38H-34Z"/></g>`;
+ return wrap(`<path fill="#c3c6c6" d="M0 0H1200V700H0Z"/><path fill="#a5aaaa" d="M0 210Q200 160 420 210T840 200T1200 220V700H0Z"/><path fill="#7f8585" d="M0 480Q260 410 520 480T1200 460V700H0Z"/>${f(330,250,72,.8,'#5a6060')}${f(620,390,-78,1.3,M)}${b(860,170,28,1.05,R)}${b(300,500,-64,1,'#eeedea')}${b(960,520,102,.95,'#eeedea')}<g fill="none" stroke="#eeedea" stroke-width="9"><circle cx="560" cy="130" r="27"/><circle cx="614" cy="130" r="27"/><circle cx="560" cy="184" r="27"/><circle cx="614" cy="184" r="27"/></g><path fill="${M}" d="M0 660Q200 610 420 660T900 650T1200 650V700H0Z"/>`,'Dancers as fish among plastic waste')};
+const art={hero,miners,deepsea,supper,gapjin,fish};
+// Work photos by slug; a work without one keeps its drawing.
+const PH={miners:['img/miners-2.jpg','갱도 철길 영상 앞에 방진 마스크를 쓰고 나란히 선 무용수 일곱 명 / Seven dancers in dust masks standing before a projected mine railway'],
+deepsea:['img/deepsea.jpg','흰 옷을 입고 테왁을 들어 올린 무용수들 / Dancers in white raising the floats used by haenyeo'],
+gapjin:['img/gapjin.jpg','색동 소매 옷을 입은 인물을 둘러싸고 바라보는 무용수들 / Dancers gathered around a figure in striped sleeves'],
+supper:['img/supper.jpg','흰 천을 덮은 긴 식탁에서 웃고 장난치는 다섯 사람 / Five people laughing at a long table with candles'],
+fish:['img/fish.jpg','비닐 쓰레기가 매달린 무대에서 서로를 딛고 올라선 무용수들 / Dancers climbing on one another beneath hanging bags of plastic waste']};
+const pict=k=>PH[k]?`<img src="${PH[k][0]}" alt="${PH[k][1]}">`:art[k]();
+// slug, title, English title, card line, English card line, full text, English full text
+const W=[
+["miners", "춤추는 광부들", "Dancing Miners", "광부들의 노동과 휴식, 출근해서 퇴근하기까지의 이야기", "Miners at work and at rest, from clocking in to heading home", "탄광을 오가며 하루하루를 살아갔던 광부들의 노동과 휴식, 그들이 출근해서 퇴근하기까지 과정의 이야기를 춤으로 풀어낸 작품이다. 광부들의 일상과 그 안에 담긴 희로애락을 한 편의 이야기로 엮어, 한 시대를 살아낸 사람들의 삶을 무대 위에 기록한다.", "This work tells through dance the story of miners who lived day by day going to and from the coal mine: their labor, their rest, and the course of a day from arriving at work to going home. It weaves their daily lives, with all their joys and sorrows, into a single story, archiving on stage the lives of people who came through an era."],
+["deepsea", "심해에서 추는 춤", "A Dance in the Deep Sea", "해녀들의 삶과 점차 사라져가는 그들의 문화", "The lives of the haenyeo and their gradually disappearing culture", "바다를 삶의 터전으로 살아온 해녀들의 삶과 점차 사라져가는 그들의 문화를 춤으로 기록한 작품이다. 물질과 노동, 서로를 의지하며 이어온 공동체의 문화와 해녀 개개인의 이야기를 무대 위에 펼쳐낸다.", "This work archives through dance the lives of the haenyeo, Korea’s women divers who have made their living from the sea, and their gradually disappearing culture. Their diving and labor, the culture of a community sustained by relying on one another, and the stories of individual divers unfold on stage."],
+["gapjin", "갑진딴스", "Gapjin Dance", "일제강점기, 자유롭게 춤추고자 했던 예술가들의 열정과 저항", "The passion and resistance of artists who longed to dance freely under colonial rule", "일제강점기, 식민 통치 아래 춤과 유흥의 공간마저 자유롭지 못했던 시대를 배경으로 한 작품이다. 억압 속에서도 자유롭게 춤추고자 했던 예술가들의 열정과 저항, 그들이 꿈꾸었던 자유의 무대를 그려낸다.", "This work is set during the Japanese colonial period, when even places for dancing and entertainment were not free. It portrays the passion and resistance of artists who wanted to dance freely despite oppression, and the stage of freedom they dreamed of."],
+["supper", "최후에, 만찬", "At Last, Supper", "2000년대 골목의 풍경과 다시 마주한 사람들의 추억", "Alleyways of the 2000s and the memories of people meeting again", "2000년대 골목의 풍경과 동창회 문화를 바탕으로, 오랜 시간이 흘러 다시 마주한 사람들의 추억과 관계를 그려낸 작품이다. 익숙했던 노래와 놀이, 함께했던 순간들을 춤과 연극적 장면으로 풀어내며 우리 모두의 지난 시절을 무대 위에 불러온다.", "Drawing on the alleyways of the 2000s and the culture of school reunions, this work portrays the memories and relationships of people who meet again after many years. Familiar songs, games and shared moments unfold through dance and theatrical scenes, bringing the past we all share back to the stage."],
+["fish", "일해용품", "Disposable Sea", "오염된 바다에서 죽어가는 물고기들의 이야기", "The story of fish dying in a polluted sea", "해양 오염으로 삶의 터전을 잃고 죽어가는 바닷속 물고기들의 이야기를 담은 작품이다. 무용수들은 직접 물고기가 되어 오염된 바다에서 살아가는 생명들의 움직임과 고통을 표현하며, 인간의 행동이 자연에 남기는 흔적을 되돌아보게 한다.", "This work tells the story of fish that lose their home to marine pollution and die. The dancers become the fish themselves, expressing the movement and suffering of living things in a polluted sea and asking us to look back at the traces human actions leave on nature."]];
+const root=document.documentElement,T=(k,e)=>`<span lang="ko">${k}</span><span lang="en">${e}</span>`,$=i=>document.getElementById(i);
+document.querySelectorAll('[data-art]').forEach(e=>e.innerHTML=art[e.dataset.art]());
+// Home: picture beside text, one work per row; phones show the short line.
+// Full-width work bands on HOME and WORKS; the number is the part of the photo to keep in view, from top to bottom.
+const BAND={miners:52,deepsea:74,gapjin:74,supper:66,fish:84};
+document.querySelectorAll('.rep').forEach(e=>e.innerHTML=W.map(w=>`<a href="#works-${w[0]}"><img src="${PH[w[0]][0]}" alt="" style="object-position:50% ${BAND[w[0]]}%"><div><h3>${T(w[1],w[2])}</h3><p>${T(w[3],w[4])}</p></div></a>`).join(''));
+// 2027, thinning out digit by digit like the dancers on the first screen.
+$('yr').innerHTML=`<svg viewBox="18 0 584 216" role="img" aria-label="2027"><defs>${[14.5,10.5,7,3.5].map((h,i)=>`<clipPath id="y${i}">${Array.from({length:17},(_,n)=>`<rect x="${i*152-6}" y="${n*14-6}" width="160" height="${h}"/>`).join('')}</clipPath>`).join('')}</defs>${[...'2027'].map((d,i)=>`<text x="${i*152}" y="212" clip-path="url(#y${i})">${d}</text>`).join('')}</svg>`;
+// Performance history: programme, title and note, in Korean then English.
+const Y=[
+[2026,[
+ ["전문예술지원사업 선정작 댄스시어터", "최후에, 만찬", "공연", "Selected for the Professional Arts Support Program, dance theater", "At Last, Supper", ""],
+ ["탄광문화축제 M650 원더쇼 메인공연", "춤추는 광부들", "공연", "Main performance of the M650 Wonder Show, Coal Mine Culture Festival", "Dancing Miners", ""],
+ ["광부의 날 제정 기념 행사", "춤추는 광부들", "공연", "Event marking the establishment of Miners’ Day", "Dancing Miners", ""],
+ ["태백 단오 콘텐츠 개발 주제공연", "태백, 빛의 단오", "공연", "Theme performance for the Taebaek Dano content development project", "Taebaek, Dano of Light", ""]]],
+[2025,[
+ ["국제교류 후속작 개발", "The miner-Heroes", "오스트리아 쇼케이스", "Follow-up work developed through international exchange", "The miner-Heroes", "(showcase in Austria)"],
+ ["한국-오스트리아 공동기획", "춤추는 광부들", "한국, 오스트리아 공연", "Jointly planned by Korea and Austria", "Dancing Miners", "(performed in Korea and Austria)"],
+ ["청년예술가도약지원 선정작", "심해에서 추는 춤", "서울, 제주 순회공연", "Selected for the Young Artist Leap Support program", "A Dance in the Deep Sea", "(tour of Seoul and Jeju)"],
+ ["공연예술유통 지원사업", "갑진딴스", "공연", "Performing Arts Distribution Support Program", "Gapjin Dance", ""],
+ ["전문예술단체 협업 공연", "운우풍뢰", "공연", "Collaboration with professional arts organizations", "Cloud, Rain, Wind, Thunder", ""],
+ ["전문예술지원 사업 선정작", "일해용품", "공연", "Selected for the Professional Arts Support Program", "Disposable Sea", ""]]],
+[2024,[
+ ["강원문화자원 활용 작품개발 지원 강원다운 페스티벌", "탄광에서 추는 춤", "공연", "Gangwondaun Festival, development support for works drawing on Gangwon’s cultural resources", "A Dance in the Coal Mine", ""],
+ ["광명문화재단 모든예술 31 &lt;광명_곳곳&gt; 선정작", "탄광에서 추는 춤 PART.2", "공연", "Selected for All Arts 31 “Gwangmyeong, Here and There”, Gwangmyeong Cultural Foundation", "A Dance in the Coal Mine PART.2", ""],
+ ["전문예술지원사업", "갑진딴스", "공연", "Professional Arts Support Program", "Gapjin Dance", ""]]]];
+$('now').innerHTML=Y[0][1].map(x=>`<div><dt>${T('&lt;'+x[1]+'&gt;',x[4])}</dt><dd>${T(x[0],x[3])}</dd></div>`).join('');
+$('hist').innerHTML=Y.map(([y,l])=>`<div><h3>${y}</h3><ul>${l.map(x=>`<li><span>${T(x[0],x[3])}</span><p><b>${T('&lt;'+x[1]+'&gt;',x[4])}</b> ${T(x[2],x[5])}</p></li>`).join('')}</ul></div>`).join('');
+// Contact links. Mail and phone also show as text, since some browsers have no app to open them.
+const K=[
+{ko:'인스타그램',en:'Instagram',href:'https://www.instagram.com/bermudadancecompany/',text:'@bermudadancecompany',d:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.2 6.8v.01"/>'},
+{ko:'유튜브',en:'YouTube',href:'https://www.youtube.com/@bermudadancecompany2022',text:'@bermudadancecompany2022',d:'<rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9v6l5-3Z" fill="currentColor"/>'},
+{ko:'이메일',en:'Email',href:'mailto:bermuda2022@naver.com',text:'bermuda2022@naver.com',d:'<rect x="2" y="4.5" width="20" height="15" rx="1"/><path d="m2.5 6 9.5 7 9.5-7"/>'},
+{ko:'휴대전화',en:'Mobile',href:'tel:+821072264734',text:'+82 10-7226-4734',d:'<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/>'}];
+const ico=k=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${k.d}</svg>`,to=k=>`href="${k.href}"${k.href.startsWith('http')?' target="_blank" rel="noopener"':''}`;
+document.querySelectorAll('[data-icons]').forEach(e=>{e.innerHTML=K.map((k,i)=>`<a ${to(k)} data-k="${i}" aria-label="${k.ko} ${k.en}">${ico(k)}</a>`).join('');
+ e.onclick=v=>{const a=v.target.closest('a'),k=a&&K[a.dataset.k];if(k)e.nextElementSibling.textContent=k.href.startsWith('http')?'':k.text}});
+const mail=m=>({href:'mailto:'+m,text:m}),L=[['홍지우 - 설립자','Jiwoo Hong - Founder',mail('bermuda2022@naver.com')],['김민주 - 기획 PD','Minjoo Kim - Planning Producer',mail('im_oojxxx@naver.com')],['전화','Phone',K[3]],['인스타그램','Instagram',K[0]],['유튜브','YouTube',K[1]]];
+$('lines').innerHTML=L.map(l=>`<h2>${T(l[0],l[1])}</h2><a ${to(l[2])}>${l[2].text}</a>`).join('');
+// The form has no server: it writes a message in the visitor's own mail app.
+const msg=()=>{const e=root.lang==='en';return [[e?'Name':'이름','fn'],[e?'Phone':'전화번호','fp'],[e?'Email':'이메일','fe'],[e?'Details':'내용','fd']].map(([l,i])=>`${l}: ${$(i).value}`).join('\n')};
+$('form').onsubmit=e=>{e.preventDefault();$('done').hidden=false;const a=document.createElement('a');a.href=`mailto:bermuda2022@naver.com?subject=${encodeURIComponent('[BDC] '+$('fn').value)}&body=${encodeURIComponent(msg())}`;a.click()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(msg());$('copy').textContent=root.lang==='en'?'Copied':'복사했습니다'}catch{$('copy').textContent=root.lang==='en'?'Could not copy':'복사하지 못했습니다'}};
+// News videos: YouTube id, picture, title and source line, each in Korean then English.
+const V=[
+['k43dMZXs-sg','img/news-ytn.jpg','춤으로 승화한 광부의 삶...<span style="white-space:nowrap">한·오스트리아</span> 공동 무용극 ‘춤추는 광부들’','Miners’ lives turned into dance: the Korea&#8209;Austria dance production Dancing Miners','YTN','YTN'],
+['1Fmgbva5e_c','img/news-ytnkorean.jpg','춤으로 승화한 광부의 삶…<span style="white-space:nowrap">한·오스트리아</span> 공동 무용극 ‘춤추는 광부들’ [글로벌코리안]','Miners’ lives turned into dance: the Korea&#8209;Austria dance production Dancing Miners [Global Korean]','YTN korean','YTN korean']];
+document.querySelectorAll('[data-vids]').forEach(e=>e.innerHTML=V.map(v=>`<a href="https://www.youtube.com/watch?v=${v[0]}" target="_blank" rel="noopener"><i><img src="${v[1]}" alt=""><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#111" d="M0 0H64V64H0Z"/><path fill="#fff" d="M24 18 48 32 24 46Z"/></svg></i><h3>${T(v[2],v[3])}</h3><p>${T(v[4]+' · YouTube에서 보기',v[5]+' · Watch on YouTube')}</p></a>`).join(''));
+// People: photo is an image path or data URI; works rows are genre, title and role, each in Korean then English.
+const N=[
+{ko:"홍지우",en:"Jiwoo Hong",role:["대표자, 설립자, 안무가", "Director, Founder, Choreographer"],photo:"img/hong-jiwoo-2.jpg",works:[
+   ["댄스시어터", "Dance theater", "춤추는 광부들", "Dancing Miners", "기획/안무/연출", "Concept, choreography, direction"],
+   ["댄스시어터", "Dance theater", "심해에서 추는 춤", "A Dance in the Deep Sea", "기획/안무/연출", "Concept, choreography, direction"],
+   ["댄스시어터", "Dance theater", "공단에서 추는 춤", "A Dance in the Industrial Complex", "기획/안무/연출", "Concept, choreography, direction"],
+   ["댄스시어터", "Dance theater", "갑진딴스", "Gapjin Dance", "기획/안무/연출", "Concept, choreography, direction"],
+   ["댄스시어터", "Dance theater", "최후에, 만찬", "At Last, Supper", "기획/안무/연출", "Concept, choreography, direction"],
+   ["댄스시어터", "Dance theater", "일해용품", "Disposable Sea", "기획/안무/연출", "Concept, choreography, direction"],
+   ["뮤지컬", "Musical", "켈로", "KLO", "안무", "Choreography"],
+   ["뮤지컬", "Musical", "희재", "Heejae", "안무", "Choreography"],
+   ["뮤지컬", "Musical", "우리는 가을에 끝난다", "We End in Autumn", "안무", "Choreography"],
+   ["뮤지컬", "Musical", "1457, 소년 잠들다", "1457, The Boy Falls Asleep", "안무", "Choreography"],
+   ["뮤지컬", "Musical", "여우주막", "The Fox Tavern", "안무 등", "Choreography, and others"]]},
+{ko:"김희선",en:"Heeseon Kim",role:["제작 PD, 팀장", "Production Producer, Team Manager"],photo:"img/kim-heeseon-2.jpg",works:[
+   ["댄스시어터", "Dance theater", "춤추는 광부들", "Dancing Miners", "출연", "Performer"],
+   ["댄스시어터", "Dance theater", "심해에서 추는 춤", "A Dance in the Deep Sea", "출연", "Performer"],
+   ["댄스시어터", "Dance theater", "일해용품", "Disposable Sea", "출연", "Performer"],
+   ["댄스시어터", "Dance theater", "갑진딴스", "Gapjin Dance", "조안무, 제작PD", "Assistant choreographer, production producer"],
+   ["댄스시어터", "Dance theater", "최후에, 만찬", "At Last, Supper", "제작PD", "Production producer"]]},
+{ko:"김민주",en:"Minjoo Kim",role:["기획 PD", "Planning Producer"],photo:"img/kim-minjoo.jpg",works:[
+   ["댄스시어터", "Dance theater", "춤추는 광부들", "Dancing Miners", "제작 PD", "Production producer"],
+   ["댄스시어터", "Dance theater", "최후에, 만찬", "At Last, Supper", "제작 PD", "Production producer"],
+   ["뮤지컬", "Musical", "켈로", "KLO", "조연출", "Assistant director"],
+   ["뮤지컬", "Musical", "위대한 피츠제럴드", "The Great Fitzgerald", "조연출", "Assistant director"],
+   ["전통", "Traditional", "이어도사나", "Ieodosana", "제작 PD", "Production producer"]]},
+{ko:"최혜원",en:"Hyewon Choi",role:["조안무, 무용수", "Assistant Choreographer, Dancer"],photo:"img/choi-hyewon.jpg",works:[
+   ["댄스시어터", "Dance theater", "춤추는 광부들", "Dancing Miners", "조안무, 출연", "Assistant choreographer, performer"],
+   ["댄스시어터", "Dance theater", "공단에서 추는 춤", "A Dance in the Industrial Complex", "출연", "Performer"],
+   ["댄스시어터", "Dance theater", "갑진딴스", "Gapjin Dance", "출연", "Performer"],
+   ["댄스시어터", "Dance theater", "최후에, 만찬", "At Last, Supper", "조안무, 출연", "Assistant choreographer, performer"]]},
+{ko:"조은영",en:"Eunyoung Cho",role:["전속 작곡가", "Resident Composer"],photo:"img/cho-eunyoung.jpg",works:[
+   ["댄스시어터", "Dance theater", "춤추는 광부들", "Dancing Miners", "음악", "Music"],
+   ["댄스시어터", "Dance theater", "최후에, 만찬", "At Last, Supper", "음악", "Music"],
+   ["댄스시어터", "Dance theater", "갑진딴스", "Gapjin Dance", "음악", "Music"],
+   ["드라마", "TV drama", "옷소매 붉은 끝동", "The Red Sleeve", "작편곡", "Composition, arrangement"],
+   ["드라마", "TV drama", "지금 거신 전화는", "When the Phone Rings", "작편곡", "Composition, arrangement"],
+   ["예능", "TV show", "모태솔로지만 연애는 하고싶어", "Better Late Than Single", "작편곡", "Composition, arrangement"],
+   ["예능", "TV show", "환승연애2", "EXchange 2", "작편곡", "Composition, arrangement"]]},
+{ko:"이진아",en:"Jina Lee",role:["전속 작가", "Resident Writer"],photo:"img/lee-jina.jpg",works:[
+   ["댄스시어터", "Dance theater", "춤추는 광부들", "Dancing Miners", "시나리오", "Scenario"],
+   ["댄스시어터", "Dance theater", "최후에, 만찬", "At Last, Supper", "시나리오", "Scenario"],
+   ["댄스시어터", "Dance theater", "갑진딴스", "Gapjin Dance", "대본", "Script"],
+   ["뮤지컬", "Musical", "우리는 가을에 끝난다", "We End in Autumn", "대본", "Script"],
+   ["뮤지컬", "Musical", "나도, 밤나무", "I, Too, Am a Chestnut Tree", "대본", "Script"],
+   ["연극", "Play", "막장의 봄", "Spring at the Coal Face", "대본 *희곡상 수상", "Script *Playwriting award"]]}];
+const pic=n=>n.photo?`<img class="pic" src="${n.photo}" alt="${n.ko}">`:`<svg class="pic" viewBox="0 0 320 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#111" d="M160 88c37 0 58 28 58 66 0 30-13 58-31 71v25c4 22 98 24 106 150H27c8-126 102-128 106-150v-25c-18-13-31-41-31-71 0-38 21-66 58-66Z"/></svg>`;
+$('ppl').innerHTML=N.map((n,i)=>`<button type="button" data-i="${i}" aria-haspopup="dialog">${pic(n)}<b>${T(n.ko,n.en)}</b><span>${T(...n.role)}</span></button>`).join('');
+// Season dancers: six places until the 2027 announcement.
+$('season').innerHTML=Array(6).fill(`<div class="soon"><svg viewBox="0 0 100 88" aria-hidden="true"><path d="M50 0 100 88H0Z" fill="${R}"/></svg><span>${T('2027년 공개','Coming in 2027')}</span></div>`).join('');
+$('ppl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=N[b.dataset.i];
+ $('pd').innerHTML=pic(n)+`<div><h2 id="pn">${T(n.ko,n.en)}</h2><p>${T(...n.role)}</p><h3>${T('주요 작품','Selected credits')}</h3><ul>${n.works.map(w=>`<li><span><small>${T(w[0],w[1])}</small> <strong>${T('&lt;'+w[2]+'&gt;',w[3])}</strong></span><span>${T(w[4],w[5])}</span></li>`).join('')}</ul></div>`;$('pop').showModal();$('pd').scrollTop=0};
+$('px').onclick=()=>$('pop').close();
+$('pop').onclick=e=>{if(e.target===$('pop'))$('pop').close()};
+const show=first=>{if($('pop').open)$('pop').close();let h=location.hash.slice(1),w=W.find(x=>'works-'+x[0]===h);
+ if(w){$('wg').textContent=String(W.indexOf(w)+1).padStart(2,'0');$('wart').innerHTML=pict(w[0]);$('wt').innerHTML=T('&lt;'+w[1]+'&gt;',w[2]);$('wd').innerHTML=T(w[5],w[6]);h='work'}
+ else if(!['about','works','people','news','contact'].includes(h))h='home';
+ document.body.dataset.p=h;document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='p-'+h);
+ document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+(w?'works':h)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(first!==true)scrollTo(0,0)};
+addEventListener('hashchange',show);show(true);
+// Opening film: starts muted (browsers require it), stops when the visitor leaves HOME.
+{const f=document.getElementById('film'),pb=document.getElementById('fplay'),sb=document.getElementById('fsound');
+let want=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+const draw=()=>{pb.innerHTML=f.paused?T('재생','Play'):T('정지','Pause');sb.innerHTML=f.muted?T('소리 켜기','Sound on'):T('소리 끄기','Sound off')};
+const sync=()=>{if(want&&document.body.dataset.p==='home')f.play().catch(draw);else f.pause()};
+pb.onclick=()=>{want=f.paused;sync()};
+sb.onclick=()=>{f.muted=!f.muted;if(!f.muted)want=true;sync();draw()};
+for(const e of['play','pause','volumechange'])f.addEventListener(e,draw);
+addEventListener('hashchange',sync);if(!want)f.autoplay=false;draw();sync()}
+const set=l=>{root.lang=l;try{localStorage.setItem('lang',l)}catch{}};
+try{if(localStorage.getItem('lang')==='en')root.lang='en'}catch{}
+$('lang').onclick=()=>set(root.lang==='ko'?'en':'ko');
+}</script><script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script></body></html>
