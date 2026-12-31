@@ -64,7 +64,7 @@ for(const lang of['ko','en'])for(const r of routes){
 <title>${esc(title)}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="${esc(desc)}">
-<meta property="og:type" content="website">
+${r==='home'?'<meta name="naver-site-verification" content="e2cfe22817de65ab74eca8318e7e1c990945d7eb">\n':''}<meta property="og:type" content="website">
 <meta property="og:site_name" content="${N[lang]}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
