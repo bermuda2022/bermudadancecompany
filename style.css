@@ -108,14 +108,14 @@ h1.lead{font-size:clamp(30px,3.7vw,46px);line-height:1.22;text-wrap:balance;word
 #now>div{grid-template-columns:10.5em minmax(0,1fr)}@media(max-width:480px){#now>div{grid-template-columns:minmax(0,1fr);gap:2px}}
 /* HOME: the film sinks into the dark and the headline rises out of it, as on ABOUT. */
 .hero{background:var(--ink);color:#fff}
-.top .cover{height:84vh;height:84svh;-webkit-mask:linear-gradient(#000 68%,#0000);mask:linear-gradient(#000 68%,#0000);background:none}
+.top .cover{height:80vh;height:80svh;-webkit-mask:linear-gradient(#000 68%,#0000);mask:linear-gradient(#000 68%,#0000);background:none}
 .top::after{background:linear-gradient(#0009,#0000 130px)}
 .top .reach{left:auto;right:calc(max(5vw,16px,50vw - 620px) + 165px);bottom:8px}.top .ctl{bottom:10px}
 .hero .band{position:relative;z-index:3;padding-top:0;margin-top:-56px;pointer-events:none}.hero .band a{pointer-events:auto}
-.hero .band>div{padding-top:74px}
+.hero .band>div,.hero .lead{padding-top:76px}
 .hero .go{background:#fff;color:var(--ink)}
 .hero+.next{border-top:1px solid #fff3}
-@media(max-width:760px){.top .cover{height:118vw;max-height:76vh;max-height:76svh}.top .reach{right:auto;left:7px}.hero .band{margin-top:14px}.hero .band>div{padding-top:0}}
+@media(max-width:760px){.top .cover{height:118vw;max-height:76vh;max-height:76svh}.top .reach{right:auto;left:7px}.hero .band{margin-top:40px}.hero .band>div,.hero .lead{padding-top:0}}
 /* ABOUT: one dark page. Every part shares the same thin lines, letter size and columns. */
 body[data-p=about]{background:#1b1a17;color:#fff}[data-p=about] .lang:hover{background:#fff;color:#111}
 #p-about .abt .in{padding-bottom:clamp(48px,6vw,84px)}
@@ -135,4 +135,5 @@ body[data-p=about]{background:#1b1a17;color:#fff}[data-p=about] .lang:hover{back
 #p-about .proc b{font-size:clamp(24px,2.5vw,34px);line-height:1.2}#p-about .proc b:first-child{display:none}#p-about .proc small{display:block;margin:2px 0 0;font-size:17px}#p-about .proc p{font-size:16px;line-height:1.6;margin-top:10px}
 @media(max-width:860px){#p-about .proc{grid-template-columns:minmax(0,1fr);gap:26px}#p-about .proc li{display:grid;grid-template-columns:92px minmax(0,1fr);column-gap:22px;align-items:start}.proc li::before{grid-row:1/3;margin:4px 0 0}#p-about .proc p{grid-column:2;margin-top:4px}#p-about .proc b{font-size:28px}#p-about .proc small{display:inline;margin-left:8px}}
 :root[lang=en] #p-about .proc small{display:none}
+@media(min-width:761px){:root[lang=en] .hero .lead{font-size:clamp(26px,2.4vw,34px)}}
 a.lang{box-sizing:border-box}
